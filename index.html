@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Le quiero mucho mi princesa - Reyben</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff2e8a;
+      text-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+      animation: pulse 2s infinite;
+      z-index: 10;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    p {
+      font-size: 1.3rem;
+      color: #ffffff;
+      text-shadow: 0 0 5px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.9;
+      pointer-events: none;
+      filter: drop-shadow(0 0 8px rgba(255,0,0,0.8)) drop-shadow(0 0 15px rgba(255,80,80,0.9));
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    .burst-text {
+      position: absolute;
+      font-size: 20px;
+      color: #ff0077;
+      font-weight: bold;
+      animation: pop 1s ease-out forwards;
+      text-shadow: 0 0 6px rgba(255,0,128,0.6);
+      pointer-events: none;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 1; }
+      70% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    .footer{
+      position: absolute;
+      bottom: 15px;
+      color: #fff;
+      font-size: 1rem;
+      text-shadow: 0 0 5px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Le quiero mucho mi princesa 💖</h1>
+  <p>Eres mi felicidad, mi cielo.</p>
+
+  <div class="footer">Creado con amor por Reyben</div>
+
+  <audio id="musica" autoplay loop>
+    <source src="WhatsApp Audio 2025-12-05 at 9.27.22 PM.mp4" type="audio/mp4">
+  </audio>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+
+      const colors = ['#ff0000', '#ff4d4d', '#ff6666', '#cc0000'];
+      const glow = ['0 0 10px #ff0000','0 0 12px #ff4d4d','0 0 14px #ff6666','0 0 16px #cc0000'];
+      const pick = Math.floor(Math.random()*colors.length);
+
+      heart.style.color = colors[pick];
+      heart.style.filter = `drop-shadow(${glow[pick]}) drop-shadow(0 0 20px ${colors[pick]})`;
+      heart.innerHTML = '❤';
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+
+    const frases = [
+      'Te amo 💗',
+      'Mi princesa 👑',
+      'Eres todo 💞',
+      'Mi vida 💓',
+      'Mi cielo ✨',
+      'Mi amor ❤️',
+      'Eres especial 💘'
+    ];
+
+    function heartExplosion(x, y) {
+      const numHearts = 20;
+      for (let i = 0; i < numHearts; i++) {
+        const h = document.createElement('div');
+        h.classList.add('heart');
+
+        const explodeColors = ['#ff0000', '#ff4d4d', '#ff6666', '#cc0000'];
+        const explodeGlow = ['0 0 10px #ff0000','0 0 12px #ff4d4d','0 0 14px #ff6666','0 0 16px #cc0000'];
+        const exPick = Math.floor(Math.random()*explodeColors.length);
+
+        h.style.color = explodeColors[exPick];
+        h.style.filter = `drop-shadow(${explodeGlow[exPick]}) drop-shadow(0 0 22px ${explodeColors[exPick]})`;
+        h.innerHTML = '❤';
+
+        h.style.left = x + 'px';
+        h.style.top = y + 'px';
+        h.style.position = 'absolute';
+        h.style.fontSize = (15 + Math.random() * 20) + 'px';
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = 40 + Math.random() * 80;
+        const finalX = Math.cos(angle) * distance;
+        const finalY = Math.sin(angle) * distance;
+
+        h.animate([
+          { transform: 'translate(0,0)', opacity: 1 },
+          { transform: `translate(${finalX}px, ${finalY}px)`, opacity: 0 }
+        ], {
+          duration: 1000,
+          easing: 'ease-out'
+        });
+
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+      }
+    }
+
+    function duplicateTitle(x, y) {
+      const t = document.createElement('div');
+      t.classList.add('burst-text');
+      t.innerText = 'Le quiero mucho mi princesa 💖';
+      t.style.left = x + 'px';
+      t.style.top = y + 'px';
+      t.style.fontSize = (25 + Math.random() * 15) + 'px';
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1200);
+    }
+
+    function multiplyOnLoad() {
+      for (let i = 0; i < 15; i++) {
+        duplicateTitle(
+          Math.random() * window.innerWidth,
+          Math.random() * window.innerHeight
+        );
+      }
+    }
+    window.onload = multiplyOnLoad;
+
+    document.addEventListener('click', (e) => {
+      const burst = document.createElement('div');
+      burst.classList.add('burst-text');
+      burst.innerText = frases[Math.floor(Math.random() * frases.length)];
+      burst.style.left = e.clientX + 'px';
+      burst.style.top = e.clientY + 'px';
+      burst.style.fontSize = (20 + Math.random() * 15) + 'px';
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 1000);
+
+      duplicateTitle(e.clientX, e.clientY);
+      heartExplosion(e.clientX, e.clientY);
+    });
+  </script>
+
+</body>
+</html>
